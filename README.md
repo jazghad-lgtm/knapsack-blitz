@@ -7,9 +7,11 @@
 An exact, standard-library-only solver for Python 3.13.
 
 ```sh
-python3.13 main.py < input.txt
+MAKEFUN_INPUT_DIR=./input MAKEFUN_OUTPUT_DIR=./output python3.13 main.py
 ```
 
-The first line contains the case count. Each case starts with its item count
-and capacity, followed by one weight–value pair per item. The program prints
-the maximum attainable value for each case on its own line.
+The grader provides one `<id>.in` file in `/input` and reads `/output/<id>.out`.
+For a local run, create the input and output directories and use the environment
+variables above to point the solver to them. The input starts with the case
+count. Each case starts with its item count and capacity, followed by one
+weight–value pair per item. The output contains one optimal value per line.

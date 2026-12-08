@@ -1,8 +1,9 @@
 """Exact batch solver for 0/1 knapsack."""
 
-import sys
 from collections import Counter
 from math import gcd
+from os import environ
+from pathlib import Path
 
 
 def frontier(items, capacity):
@@ -112,13 +113,17 @@ def solve(items, capacity):
 
 
 def main():
-    tokens = iter(map(int, sys.stdin.buffer.read().split()))
+    input_dir = Path(environ.get("MAKEFUN_INPUT_DIR", "/input"))
+    output_dir = Path(environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    input_path, = input_dir.glob("*.in")
+    tokens = iter(map(int, input_path.read_bytes().split()))
     answers = []
     for _ in range(next(tokens, 0)):
         count, capacity = next(tokens), next(tokens)
         items = ((next(tokens), next(tokens)) for _ in range(count))
         answers.append(str(solve(items, capacity)) + "\n")
-    sys.stdout.write("".join(answers))
+    output_path = output_dir / input_path.with_suffix(".out").name
+    output_path.write_bytes("".join(answers).encode("ascii"))
 
 
 if __name__ == "__main__":
